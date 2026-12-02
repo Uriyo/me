@@ -2,7 +2,7 @@
 import Cors from '@/components/blogpost/Cors'
 import type { Metadata } from 'next'
 
-
+// fsdfsad
 export const metadata: Metadata = {
     title: "CORS Unchained",
     description: 'Secure your web applications with CORS and Preflight Requests. Learn how these mechanisms enable safe cross-origin communication, counter CSRF attacks, and protect sensitive data with practical examples and insights.',
