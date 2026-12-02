@@ -171,6 +171,8 @@ const TextType = ({
 
   return createElement(
     Component,
+    // The ref is only attached here, never read during render.
+    // eslint-disable-next-line react-hooks/refs
     {
       ref: containerRef,
       className: `inline-block whitespace-pre-wrap tracking-tight ${className}`,

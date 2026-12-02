@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useMemo } from "react";
 import Image from "next/image";
 import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
 import { atomDark } from "react-syntax-highlighter/dist/esm/styles/prism";
@@ -34,9 +34,7 @@ export default function ArticleContent({
   images,
   codeSnippets,
 }: ArticleContentProps) {
-  const [blocks, setBlocks] = useState<ContentBlock[]>([]);
-
-  useEffect(() => {
+  const blocks = useMemo(() => {
     // Combine text content with images and code snippets
     const contentBlocks: ContentBlock[] = content
       .split("\n\n")
@@ -64,11 +62,9 @@ export default function ArticleContent({
       },
     }));
 
-    const allBlocks = [...contentBlocks, ...imageBlocks, ...codeBlocks].sort(
+    return [...contentBlocks, ...imageBlocks, ...codeBlocks].sort(
       (a, b) => a.position - b.position
     );
-
-    setBlocks(allBlocks);
   }, [content, images, codeSnippets]);
 
   return (

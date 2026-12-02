@@ -18,7 +18,9 @@ export default function CodeSnippet({ code, language }: CodeSnippetProps) {
   }, [code]);
 
   return (
-    <pre className="rounded-lg overflow-x-auto bg-gray-800 p-4">
+    // Prism adds the language class to the <pre> itself; declaring it here
+    // keeps the server and client markup identical.
+    <pre className={`rounded-lg overflow-x-auto bg-gray-800 p-4 language-${language}`}>
       <code className={`language-${language}`}>{code}</code>
     </pre>
   );

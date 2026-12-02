@@ -30,19 +30,6 @@ import fiber from "@/public/images/fiber.webp";
 import devopcentrum from "@/public/images/devopscentrum.png";
 import abm from "@/public/images/abm.png";
 
-import img1 from "./images/img1.jpg"
-import img2 from "./images/img2.jpg"
-import img3 from "./images/img3.jpg"
-import img4 from "./images/img4.jpg"
-
-// export const img1 = Img1;
-// export const img2 = Img2;
-// export const img3 = Img3;
-// export const img4 = Img4;
-// export const img5 = Img5;
-// export const img6 = Img6;
-// export const img7 = Img7;
-
 // TYPE DEFINITIONS
 export interface Project {
   title: string;
@@ -81,7 +68,7 @@ export const projects = [
   {
     title: "Prepzo AI",
     description:
-      "Prepzo AI is a platform that helps you prepare for your interviews or anythin related to career be it resume building, linkedin profile building, etc.",
+      "Prepzo AI is a platform that helps you prepare for interviews and anything else career-related: resume building, LinkedIn profile building and more.",
     detailedDescription: [
       "Built and deployed an AI Career Coach platform offering resume review, mock interviews, and career tools — acquired 160+ early user signups via organic outreach.",
       "Designed and integrated five modular LLM-based flows, reducing average query resolution time by 40%.",
@@ -195,7 +182,7 @@ export const projects = [
       "Developed responsive design with TailwindCSS ensuring optimal user experience across devices."
     ],
     image: 'https://res.cloudinary.com/doyqpfgiq/image/upload/v1736768820/folioassets/cointTracker_afpptl.png',
-    tags: ["React", "Redux", "React Querry", "ChartJS", "TailwindCSS"],
+    tags: ["React", "Redux", "React Query", "ChartJS", "TailwindCSS"],
     github: "https://github.com/yourusername/project1",
     demo: "https://cointracker-44f16.web.app/",
   },
@@ -211,7 +198,7 @@ export const projects = [
   {
     title: "NotesPlay",
     description:
-      "A web application that allow user to take notes from youtube video and download them.",
+      "A web application that lets you take notes from a YouTube video and download them.",
     detailedDescription: [
       "Developed innovative note-taking platform extracting content from YouTube videos using advanced AI.",
       "Implemented TypeScript for type-safe development and improved code maintainability.",
@@ -307,7 +294,7 @@ export const blogs = [
       b: 39,
       a: 0.3,
     },
-    demo: "https://www.kushagragangwar.tech/blog/thread-nodejs",
+    demo: "/blog/thread-nodejs",
   },
   {
     title: "React 19 ",
@@ -323,7 +310,7 @@ export const blogs = [
       b: 248,
       a: 0.5,
     },
-    demo: "https://www.kushagragangwar.tech/blog/react19",
+    demo: "/blog/react19",
   },
   {
     title: "AWS cloud and its benefits",
@@ -338,7 +325,7 @@ export const blogs = [
       b: 128,
       a: 0.55,
     },
-    demo: "https://www.kushagragangwar.tech/blog/leveraging-aws",
+    demo: "/blog/leveraging-aws",
   },
   {
     title: "Fiber Dynamics",
@@ -354,7 +341,7 @@ export const blogs = [
       b: 230,
       a: 0.5,
     },
-    demo: "https://www.kushagragangwar.tech/blog/fiber-dynamics",
+    demo: "/blog/fiber-dynamics",
   },
   {
     title: "CORS Unchanined",
@@ -370,7 +357,7 @@ export const blogs = [
       b: 255,
       a: 0.5,
     },
-    demo: "https://www.kushagragangwar.tech/blog/cors-unchained",
+    demo: "/blog/cors-unchained",
   },
 ];
 
@@ -536,12 +523,12 @@ export const navItems = [
   // },
   {
     path: "/blog",
-    name: "TechToks",
+    name: "Writing",
     icon:  Lightbulb,
   },
   {
     path: "/muse",
-    name: "Photory",
+    name: "Photos",
     icon: Camera,
   },
   {

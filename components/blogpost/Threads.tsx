@@ -4,7 +4,7 @@ import { formatDate } from "@/utils/blogUtils";
 import CodeSnippet from "@/components/codesnippet";
 import { Subscribe } from "@/components/subscribe";
 import AudioPlayer from "@/components/AudioPlayer";
-import { useEffect, useState } from "react";
+import { useIsClient } from "@/hooks/use-is-client";
 
 // Mock data for the blog post
 const blogPost = {
@@ -375,15 +375,10 @@ cd index.js
 
 
 export default function Threads() {
-  const [isClient, setIsClient] = useState(false);
-  
-    useEffect(() => {
-      setIsClient(true);
-      console.log("Component Mounted");
-    }, []);
+  const isClient = useIsClient();
   return (
     <div
-      className={`font-futuraBook   min-h-screen font- bg-black mt-36 text-white`}
+      className={`font-futuraBook   min-h-screen font- pt-32 text-white`}
     >
       {/* Main content */}
      
@@ -489,7 +484,7 @@ export default function Threads() {
       </main>
 
       {/* Footer */}
-      <footer className="bg-black font-futuraBook py-6 mt-12 border-t-2">
+      <footer className="font-futuraBook py-6 mt-12 border-t-2">
         <div className="container mx-auto px-4 text-xs text-center text-gray-600">
           © 2025 All rights reserved.
         </div>

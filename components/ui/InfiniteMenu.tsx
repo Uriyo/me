@@ -923,7 +923,8 @@ class InfiniteGridMenu {
     gl.enable(gl.CULL_FACE);
     gl.enable(gl.DEPTH_TEST);
 
-    gl.clearColor(0, 0, 0, 0);
+    // The site's ink background (#07171c), so the globe sits on the page.
+    gl.clearColor(7 / 255, 23 / 255, 28 / 255, 1);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
 
     gl.uniformMatrix4fv(this.discLocations.uWorldMatrix, false, this.worldMatrix);
@@ -1160,9 +1161,9 @@ const InfiniteMenu: FC<InfiniteMenuProps> = ({ items = [] }) => {
           h-[60px]
           grid
           place-items-center
-          bg-[#00ffff]
+          bg-reward
           border-[5px]
-          border-black
+          border-ink
           rounded-full
           cursor-pointer
           transition-all

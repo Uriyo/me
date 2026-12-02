@@ -111,6 +111,8 @@ const Carousel = React.forwardRef<
         return;
       }
 
+      // Reads the carousel's current position once on attach; upstream shadcn pattern.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       onSelect(api);
       api.on('reInit', onSelect);
       api.on('select', onSelect);

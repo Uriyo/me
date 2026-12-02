@@ -38,10 +38,16 @@ const config: Config = {
       },
       
       fontFamily: {
-        futuraThin: ["'Futura Thin'", "sans-serif"],
-        futuraBook: ["'Futura Std Book'", "sans-serif"],
-        futur: ["'Futur'", "sans-serif"],
-        spaceGrotesk: ["'Space Grotesk'", "sans-serif"],
+        serif: ['var(--font-serif)', 'STIX Two Text', 'Georgia', 'serif'],
+        sans: ['var(--font-sans)', 'IBM Plex Sans', 'system-ui', 'sans-serif'],
+        // Older blog post components still ask for these by name.
+        futuraThin: ['var(--font-sans)', 'sans-serif'],
+        futuraBook: ['var(--font-sans)', 'sans-serif'],
+        futur: ['var(--font-sans)', 'sans-serif'],
+        spaceGrotesk: ['var(--font-sans)', 'sans-serif'],
+      },
+      maxWidth: {
+        shell: '76rem',
       },
       backgroundImage: {
         'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
@@ -54,6 +60,12 @@ const config: Config = {
         sm: 'calc(var(--radius) - 4px)',
       },
       colors: {
+        ink: '#07171c',
+        deep: '#0d252c',
+        rule: '#1f3d45',
+        mist: '#9fb8bb',
+        paper: '#f1f0e4',
+        reward: '#fde725',
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',
         card: {

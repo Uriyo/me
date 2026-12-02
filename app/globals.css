@@ -2,188 +2,116 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 214, 219, 220;
-  --background-end-rgb: 255, 255, 255;
-}
+/*
+  Palette: deep petrol with a teal-to-yellow value ramp. Low value is dark
+  teal, high value is yellow, the way a value function is usually drawn. No
+  violet anywhere. The same hex values are in tailwind.config.ts and in
+  components/gridworld/Gridworld.tsx.
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --foreground-rgb: 255, 255, 255;
-    --background-start-rgb: 0, 0, 0;
-    --background-end-rgb: 0, 0, 0;
-  }
-}
+  ink    #07171c  page background
+  deep   #0d252c  raised surfaces
+  rule   #1f3d45  lines and borders
+  mist   #9fb8bb  secondary text
+  paper  #f1f0e4  primary text
+  reward #fde725  the one accent: links, focus, primary actions
+*/
 
 @layer base {
-  :root {
-    --background: 0 0% 100%;
-    --foreground: 0 0% 3.9%;
-    --card: 0 0% 100%;
-    --card-foreground: 0 0% 3.9%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 3.9%;
-    --primary: 0 0% 9%;
-    --primary-foreground: 0 0% 98%;
-    --secondary: 0 0% 96.1%;
-    --secondary-foreground: 0 0% 9%;
-    --muted: 0 0% 96.1%;
-    --muted-foreground: 0 0% 45.1%;
-    --accent: 0 0% 96.1%;
-    --accent-foreground: 0 0% 9%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 89.8%;
-    --input: 0 0% 89.8%;
-    --ring: 0 0% 3.9%;
-    --chart-1: 12 76% 61%;
-    --chart-2: 173 58% 39%;
-    --chart-3: 197 37% 24%;
-    --chart-4: 43 74% 66%;
-    --chart-5: 27 87% 67%;
-    --radius: 0.5rem;
-  }
+  :root,
   .dark {
-    --background: 0 0% 3.9%;
-    --foreground: 0 0% 98%;
-    --card: 0 0% 3.9%;
-    --card-foreground: 0 0% 98%;
-    --popover: 0 0% 3.9%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 0 0% 98%;
-    --primary-foreground: 0 0% 9%;
-    --secondary: 0 0% 14.9%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 0 0% 14.9%;
-    --muted-foreground: 0 0% 63.9%;
-    --accent: 0 0% 14.9%;
-    --accent-foreground: 0 0% 98%;
-    --destructive: 0 62.8% 30.6%;
+    --background: 194 60% 6.9%;
+    --foreground: 55 32% 92%;
+    --card: 194 54% 11%;
+    --card-foreground: 55 32% 92%;
+    --popover: 194 54% 11%;
+    --popover-foreground: 55 32% 92%;
+    --primary: 54 98% 57%;
+    --primary-foreground: 194 60% 6.9%;
+    --secondary: 193 38% 17%;
+    --secondary-foreground: 55 32% 92%;
+    --muted: 193 38% 15%;
+    --muted-foreground: 186 17% 68%;
+    --accent: 193 38% 19%;
+    --accent-foreground: 55 32% 92%;
+    --destructive: 0 70% 55%;
     --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 14.9%;
-    --input: 0 0% 14.9%;
-    --ring: 0 0% 83.1%;
-    --chart-1: 220 70% 50%;
-    --chart-2: 160 60% 45%;
-    --chart-3: 30 80% 55%;
-    --chart-4: 280 65% 60%;
-    --chart-5: 340 75% 55%;
+    --border: 193 38% 20%;
+    --input: 193 38% 26%;
+    --ring: 54 98% 57%;
+    --chart-1: 195 55% 24%;
+    --chart-2: 184 60% 34%;
+    --chart-3: 158 50% 44%;
+    --chart-4: 95 57% 57%;
+    --chart-5: 54 98% 57%;
+    --radius: 0.25rem;
   }
-}
 
-@layer base {
   * {
     @apply border-border;
   }
-  body {
-    @apply bg-background text-foreground;
+
+  html {
+    color-scheme: dark;
+    -webkit-text-size-adjust: 100%;
   }
-}
 
-/* In your global CSS file (e.g., styles/globals.css) */
-@font-face {
-  font-family: 'Futura Thin';
-  src: url('/fonts/FuturaThin.ttf') format('truetype');
-  font-weight: 300;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: 'Futura Std Book';
-  src: url('/fonts/FuturaStdBook.ttf') format('truetype');
-  font-weight: 400;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: 'Futur';
-  src: url('/fonts/futur.ttf') format('truetype');
-  font-weight: 400;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: 'Space Grotesk';
-  src: url('/fonts/SpaceGrotesk.ttf') format('truetype');
-  font-weight: 400;
-  font-style: normal;
-}
-
-
-* {
-  cursor: none;
-}
-
-
-
-@layer base {
   body {
-    @apply bg-gradient-to-b from-[rgb(var(--background-start-rgb))] to-[rgb(var(--background-end-rgb))];
+    @apply bg-ink font-sans text-paper antialiased;
     min-height: 100vh;
   }
-}
 
-.timeline-line {
-  @apply absolute left-4 top-0 h-full w-0.5 bg-white/50;
-}
-
-.timeline-line::before {
-  content: '';
-  @apply absolute -left-1.5 top-6 h-4 w-4 rounded-full bg-white;
-  box-shadow: var(--timeline-glow);
-}
-
-.timeline-branch {
-  @apply absolute -left-24 top-6 h-0.5 w-24 bg-gradient-to-r from-transparent to-white/50;
-}
-
-.timeline-branch::after {
-  content: '';
-  @apply absolute right-0 -top-1.5 h-4 w-4 rounded-full bg-white;
-  box-shadow: var(--timeline-glow);
-}
-
-.mystical-card {
-  @apply relative overflow-hidden rounded-lg border border-white/20 bg-gray-900/50 backdrop-blur-xl;
-}
-
-.mystical-card::before {
-  content: '';
-  @apply absolute inset-0 bg-gradient-to-r from-white/5 to-gray-500/5;
-  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-}
-
-.glow-text {
-  text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
-}
-
-.skill-orb {
-  @apply relative flex h-20 w-20 items-center justify-center rounded-full bg-white/10 text-2xl;
-  box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.2);
-}
-
-.skill-orb::before {
-  content: '';
-  @apply absolute inset-0 rounded-full;
-  background: radial-gradient(circle at center, rgba(255, 255, 255, 0.2) 0%, transparent 70%);
-  animation: pulse 2s infinite;
-}
-
-@keyframes pulse {
-  0% {
-    transform: scale(1);
-    opacity: 0.8;
+  ::selection {
+    background: #fde725;
+    color: #07171c;
   }
-  50% {
-    transform: scale(1.1);
-    opacity: 0.4;
+
+  :focus-visible {
+    outline: 2px solid #fde725;
+    outline-offset: 3px;
   }
-  100% {
-    transform: scale(1);
-    opacity: 0.8;
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex h-11 items-center justify-center rounded-sm px-5 text-[0.95rem] font-medium transition-colors;
+  }
+
+  .btn:disabled {
+    @apply cursor-not-allowed opacity-50;
+  }
+
+  .btn-solid {
+    @apply bg-reward text-ink hover:bg-paper;
+  }
+
+  .btn-quiet {
+    @apply border border-rule bg-ink/60 text-paper hover:border-mist;
+  }
+
+  .text-link {
+    @apply underline decoration-rule decoration-1 underline-offset-4 transition-colors hover:decoration-reward;
+  }
+
+  .field {
+    @apply w-full rounded-sm border border-rule bg-deep/60 px-3.5 py-2.5 text-paper placeholder:text-mist/60;
+  }
+
+  .field:focus-visible {
+    @apply border-reward;
+    outline: none;
+  }
+
+  /* Segmented control: a small group of mutually exclusive choices. */
+  .seg {
+    @apply inline-flex rounded-sm border border-rule bg-ink/70 p-0.5;
+  }
+
+  .seg-option {
+    @apply h-8 rounded-[1px] px-3 text-sm text-mist transition-colors hover:text-paper;
+  }
+
+  .seg-option[aria-pressed='true'] {
+    @apply bg-paper text-ink;
   }
 }
 

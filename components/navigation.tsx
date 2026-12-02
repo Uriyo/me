@@ -1,72 +1,85 @@
-"use client";
+'use client';
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { cn } from "@/lib/utils";
-import { motion } from "framer-motion";
-import { navItems } from "@/public/constants";
-import { useState } from "react";
-import { Menu, X } from "lucide-react";
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { useEffect, useState } from 'react';
+import { cn } from '@/lib/utils';
+import { navItems } from '@/public/constants';
+import { profile } from '@/lib/site';
+
+const links = navItems.filter((item) => item.path !== '/');
 
 export function Navigation() {
   const pathname = usePathname();
-  const [isOpen, setIsOpen] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   return (
-    <nav className="fixed top-0 right-0 z-50 p-4 md:p-8">
-      {/* Mobile Menu Button */}
-      <button
-        onClick={() => setIsOpen(!isOpen)}
-        className="md:hidden p-2 bg-black/20 backdrop-blur-lg rounded-full border border-white/10 text-white"
-      >
-        {isOpen ? <X size={24} /> : <Menu size={24} />}
-      </button>
+    <header
+      className={cn(
+        'fixed inset-x-0 top-0 z-50 border-b transition-colors duration-200',
+        scrolled || open ? 'border-rule bg-ink/90 backdrop-blur-md' : 'border-transparent'
+      )}
+    >
+      <nav aria-label="Main" className="mx-auto flex h-16 max-w-shell items-center justify-between px-5 sm:px-8">
+        <Link href="/" onClick={() => setOpen(false)} className="font-serif text-xl tracking-[-0.01em] text-paper">
+          {profile.name}
+        </Link>
 
-      {/* Navigation Links */}
-      <div
-        className={cn(
-          "absolute right-4 top-16 md:relative md:right-0 md:top-0",
-          "flex md:flex",
-          isOpen ? "flex" : "hidden md:flex",
-          "flex-col md:flex-row",
-          "items-start md:items-center",
-          "gap-2 md:gap-6",
-          "p-4 bg-black/20 backdrop-blur-lg rounded-2xl md:rounded-full",
-          "border border-white/10",
-          "min-w-[200px] md:min-w-0"
-        )}
-      >
-        {navItems.map(({ path, name, icon: Icon }) => {
-          const isActive = pathname === path;
-          return (
-            <Link
-              key={path}
-              href={path}
-              onClick={() => setIsOpen(false)}
-              className={cn(
-                "relative px-4 py-2 rounded-full text-sm font-medium transition-colors w-full md:w-auto",
-                isActive ? "text-white" : "text-white/60 hover:text-white"
-              )}
-            >
-              <span className="relative z-10 flex items-center gap-2">
-                <Icon size={16} />
+        <ul className="hidden items-center gap-8 md:flex">
+          {links.map(({ path, name }) => {
+            const current = pathname === path || pathname === `${path}/`;
+            return (
+              <li key={path}>
+                <Link
+                  href={path}
+                  aria-current={current ? 'page' : undefined}
+                  className={cn(
+                    'border-b py-1 text-[0.95rem] transition-colors',
+                    current ? 'border-reward text-paper' : 'border-transparent text-mist hover:text-paper'
+                  )}
+                >
+                  {name}
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+
+        <button
+          type="button"
+          className="btn btn-quiet h-9 px-3.5 md:hidden"
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          onClick={() => setOpen((v) => !v)}
+        >
+          {open ? 'Close' : 'Menu'}
+        </button>
+      </nav>
+
+      {open && (
+        <ul id="mobile-menu" className="border-t border-rule px-5 pb-4 pt-2 sm:px-8 md:hidden">
+          {links.map(({ path, name }) => (
+            <li key={path}>
+              <Link
+                href={path}
+                aria-current={pathname === path ? 'page' : undefined}
+                onClick={() => setOpen(false)}
+                className="block py-3 font-serif text-2xl text-paper"
+              >
                 {name}
-              </span>
-              {isActive && (
-                <motion.div
-                  layoutId="navbar-active"
-                  className="absolute inset-0 bg-white/10 rounded-full"
-                  transition={{
-                    type: "spring",
-                    stiffness: 350,
-                    damping: 30,
-                  }}
-                />
-              )}
-            </Link>
-          );
-        })}
-      </div>
-    </nav>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+    </header>
   );
 }
